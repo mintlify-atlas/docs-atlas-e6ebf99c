@@ -1,0 +1,118 @@
+{
+  "projectType": "saas",
+  "projectName": "Scratch",
+  "projectDescription": "A minimalist, offline-first markdown note-taking app for Mac, Windows, and Linux.",
+  "theme": "almond",
+  "primaryColor": "#7C3AED",
+  "lightColor": "#A78BFA",
+  "darkColor": "#6D28D9",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/markdown-editing",
+              "features/wikilinks",
+              "features/slash-commands",
+              "features/focus-mode",
+              "features/search"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/git-integration",
+              "advanced/ai-editing",
+              "advanced/keyboard-shortcuts",
+              "advanced/customization"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/organizing-notes",
+              "guides/multi-device-sync",
+              "guides/external-editors",
+              "guides/export-options"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developer",
+        "groups": [
+          {
+            "group": "Development",
+            "pages": [
+              "developer/architecture",
+              "developer/building-from-source",
+              "developer/contributing"
+            ]
+          },
+          {
+            "group": "Technical Reference",
+            "pages": [
+              "developer/tauri-commands",
+              "developer/file-structure",
+              "developer/settings-reference"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Offline-first with no cloud dependency",
+    "WYSIWYG markdown editing with TipTap",
+    "Wikilinks for note linking with autocomplete",
+    "Slash commands for quick formatting",
+    "Focus mode for distraction-free writing",
+    "Full-text search with Tantivy",
+    "Git integration for version control and sync",
+    "AI editing with Claude Code CLI",
+    "Keyboard-first navigation and shortcuts",
+    "Customizable themes and typography",
+    "Cross-platform (macOS, Windows, Linux)",
+    "Lightweight and fast"
+  ],
+  "publicApiSurface": [
+    "get_notes_folder",
+    "set_notes_folder",
+    "list_notes",
+    "read_note",
+    "save_note",
+    "delete_note",
+    "create_note",
+    "get_settings",
+    "update_settings",
+    "search_notes",
+    "start_file_watcher",
+    "rebuild_search_index",
+    "git_is_available",
+    "git_get_status",
+    "git_init_repo",
+    "git_commit",
+    "git_push",
+    "git_add_remote",
+    "git_push_with_upstream",
+    "ai_check_claude_cli",
+    "ai_execute_claude",
+    "copy_to_clipboard",
+    "copy_image_to_assets",
+    "save_clipboard_image",
+    "open_folder_dialog",
+    "reveal_in_file_manager",
+    "open_url_safe"
+  ]
+}

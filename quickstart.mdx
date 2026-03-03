@@ -1,80 +1,234 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quick Start
+description: Get started with Scratch in under 2 minutes
 ---
 
-## Get started in three steps
+# Quick Start Guide
 
-Get your documentation site running locally and make your first customization.
+Get up and running with Scratch in just a few steps. This guide walks you through selecting your notes folder, creating your first note, and exploring key features.
 
-### Step 1: Set up your local environment
+## Choose Your Notes Folder
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+When you first launch Scratch, you'll see a welcome screen asking you to choose your notes folder.
+
+<Steps>
+  <Step title="Launch Scratch">
+    Open the Scratch app. You'll see a welcome screen with a folder icon and the message:
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    > "Scratch is an offline-first notes app. Your notes are simply stored on your computer as markdown files."
+  </Step>
+  <Step title="Select a folder">
+    Click **"Choose your notes folder"** and select where you want your notes stored.
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+    <Tip>
+      Choose an empty folder or create a new one. You can change this later in Settings > General.
+    </Tip>
+  </Step>
+  <Step title="Access your notes">
+    Once selected, Scratch will create a `.scratch` subdirectory for settings and load any existing `.md` files as notes.
+  </Step>
+</Steps>
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  Your notes folder can be synced with cloud storage (Dropbox, iCloud Drive, etc.) or use Git for version control and multi-device sync.
 </Note>
+
+## Create Your First Note
+
+Now let's create a note and explore the editor.
+
+<Steps>
+  <Step title="Create a new note">
+    Press `Cmd+N` (macOS) or `Ctrl+N` (Windows/Linux) to create a new note.
+    
+    A blank note appears with the placeholder text "Start writing..."
+  </Step>
+  <Step title="Add a title">
+    Start typing a heading:
+    ```markdown
+    # My First Note
+    ```
+    
+    The first `# Heading` becomes the note title in the sidebar. As you type, Scratch auto-saves every 500ms.
+  </Step>
+  <Step title="Add content">
+    Continue writing. The WYSIWYG editor supports:
+    - **Bold** (`Cmd+B`) and *italic* (`Cmd+I`)
+    - Headings, lists, blockquotes, code blocks
+    - Links, images, tables, and task lists
+    
+    <Tip>
+      Use the format bar at the top or keyboard shortcuts to apply formatting.
+    </Tip>
+  </Step>
+</Steps>
+
+## Try Key Features
+
+### Use Wikilinks to Connect Notes
+
+Wikilinks let you link between notes seamlessly.
+
+<Steps>
+  <Step title="Start a wikilink">
+    Type `[[` in your note. An autocomplete menu appears showing all your notes.
+  </Step>
+  <Step title="Select a note">
+    Use arrow keys to navigate and `Enter` to select, or continue typing to filter.
+  </Step>
+  <Step title="Navigate">
+    Click the wikilink to jump to that note. If the note doesn't exist yet, you'll see a toast notification.
+  </Step>
+</Steps>
+
+<Note>
+  Wikilinks use note titles (case-insensitive matching). They're rendered as `[[Note Title]]` in markdown source.
+</Note>
+
+### Use Slash Commands
+
+Slash commands provide quick access to formatting without leaving your keyboard.
+
+<Steps>
+  <Step title="Trigger slash menu">
+    Type `/` in your note. A popup menu appears with formatting options.
+  </Step>
+  <Step title="Choose an option">
+    Select from:
+    - Headings (H1-H6)
+    - Bullet list, Numbered list, Task list
+    - Blockquote, Code block
+    - Horizontal rule, Table, Image
+  </Step>
+  <Step title="Insert content">
+    Press `Enter` or click to insert the selected format.
+  </Step>
+</Steps>
+
+<Tip>
+  Slash commands work anywhere in your note. They're especially useful for inserting tables and images.
+</Tip>
+
+### View Markdown Source
+
+Switch between WYSIWYG and raw markdown mode.
+
+<Steps>
+  <Step title="Toggle source mode">
+    Press `Cmd+Shift+M` (macOS) or `Ctrl+Shift+M` (Windows/Linux).
+  </Step>
+  <Step title="Edit raw markdown">
+    You'll see the raw markdown source. Edit directly if you prefer.
+  </Step>
+  <Step title="Return to WYSIWYG">
+    Press `Cmd+Shift+M` again to return to the rich text editor.
+  </Step>
+</Steps>
+
+<Note>
+  Source mode uses the same auto-save debounce (300ms). Changes are parsed back to the editor when you exit source mode.
+</Note>
+
+### Enable Focus Mode
+
+Focus mode hides distractions for deep writing.
+
+<Steps>
+  <Step title="Enter focus mode">
+    Press `Cmd+Shift+Enter` (macOS) or `Ctrl+Shift+Enter` (Windows/Linux).
+  </Step>
+  <Step title="Write distraction-free">
+    The sidebar and toolbar fade out with animated transitions. Only your note content remains.
+  </Step>
+  <Step title="Exit focus mode">
+    Press `Cmd+Shift+Enter` again to restore the full interface.
+  </Step>
+</Steps>
+
+## Essential Keyboard Shortcuts
+
+Scratch is designed for keyboard-first navigation. Here are the essentials:
+
+| Shortcut | Action |
+|----------|--------|
+| `Cmd+N` | Create new note |
+| `Cmd+P` | Open command palette |
+| `Cmd+F` | Find in current note |
+| `Cmd+Shift+F` | Search all notes |
+| `Cmd+K` | Add/edit link |
+| `Cmd+Shift+C` | Copy & Export menu |
+| `Cmd+Shift+M` | Toggle markdown source |
+| `Cmd+Shift+Enter` | Toggle focus mode |
+| `Cmd+,` | Open settings |
+| `Cmd+\` | Toggle sidebar |
+| `Cmd+R` | Reload current note |
+| `↑/↓` | Navigate note list |
+
+<Note>
+  On Windows and Linux, replace `Cmd` with `Ctrl`. View the full shortcuts reference in Settings > Shortcuts.
+</Note>
+
+## Explore Advanced Features
+
+<CardGroup cols={2}>
+  <Card title="Command Palette" icon="square-terminal">
+    Press `Cmd+P` to access all commands and quickly jump to any note.
+  </Card>
+  <Card title="Copy & Export" icon="file-export">
+    Press `Cmd+Shift+C` to copy or export your note as Markdown, Plain Text, HTML, or PDF.
+  </Card>
+  <Card title="Git Integration" icon="code-branch">
+    Enable Git in Settings > General for version control and multi-device sync with push/pull.
+  </Card>
+  <Card title="Customize Appearance" icon="palette">
+    Go to Settings > Appearance to customize theme, typography, page width, and text direction.
+  </Card>
+  <Card title="Search Notes" icon="magnifying-glass">
+    Press `Cmd+Shift+F` to search all notes with full-text search powered by Tantivy.
+  </Card>
+  <Card title="AI Editing" icon="wand-magic-sparkles">
+    Integrate with Claude Code CLI or OpenAI Codex for AI-powered note editing.
+  </Card>
+</CardGroup>
+
+## Tips for Success
+
+<AccordionGroup>
+  <Accordion title="Organize with Folders" icon="folder">
+    Scratch doesn't have built-in folders, but you can organize notes using:
+    - **Prefixes**: `Project - Task 1`, `Project - Task 2`
+    - **Tags**: Add `#tag` in your notes and search for them
+    - **Wikilinks**: Create index notes with links to related notes
+  </Accordion>
+
+  <Accordion title="Pin Important Notes" icon="thumbtack">
+    Right-click any note in the sidebar and select "Pin" to keep it at the top of your list.
+  </Accordion>
+
+  <Accordion title="External Changes" icon="arrows-rotate">
+    Scratch watches your notes folder for external changes. If you edit files with other tools (VS Code, AI agents), the sidebar updates automatically.
+  </Accordion>
+
+  <Accordion title="Backup Your Notes" icon="floppy-disk">
+    Since notes are plain markdown files, you can:
+    - Sync with Dropbox, iCloud Drive, or Google Drive
+    - Use Git for version control (built-in support)
+    - Copy the entire notes folder for backups
+  </Accordion>
+
+  <Accordion title="Keyboard-First Workflow" icon="keyboard">
+    Master the command palette (`Cmd+P`) and essential shortcuts. You can navigate Scratch entirely without a mouse.
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+You're ready to start using Scratch! Here are some resources to help you get the most out of it:
+
+- **GitHub Repository**: [github.com/erictli/scratch](https://github.com/erictli/scratch)
+- **Report Issues**: [GitHub Issues](https://github.com/erictli/scratch/issues)
+- **Official Website**: [ericli.io/scratch](https://www.ericli.io/scratch)
+
+<Tip>
+  Scratch is designed to stay minimal and focused. If you have feature requests, check the philosophy in the repository's Contributing guidelines.
+</Tip>

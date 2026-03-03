@@ -1,0 +1,205 @@
+---
+title: Installation
+description: Install Scratch on macOS, Windows, and Linux
+---
+
+# Installation
+
+Scratch is available for macOS, Windows, and Linux. Choose your platform below.
+
+## macOS
+
+<AccordionGroup>
+  <Accordion title="Homebrew (Recommended)" icon="beer-mug-empty" defaultOpen>
+    The easiest way to install Scratch on macOS is via Homebrew:
+
+    <Steps>
+      <Step title="Add the tap">
+        ```bash
+        brew tap erictli/tap
+        ```
+      </Step>
+      <Step title="Install Scratch">
+        ```bash
+        brew install --cask erictli/tap/scratch
+        ```
+      </Step>
+      <Step title="Open Scratch">
+        Launch Scratch from your Applications folder or Spotlight.
+      </Step>
+    </Steps>
+
+    <Tip>
+      Homebrew cask installation ensures automatic updates and easy uninstallation.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Manual Download" icon="download">
+    Prefer to download directly? Follow these steps:
+
+    <Steps>
+      <Step title="Download the DMG">
+        Download the latest `.dmg` file from the [GitHub Releases](https://github.com/erictli/scratch/releases) page.
+      </Step>
+      <Step title="Install Scratch">
+        1. Open the downloaded DMG file
+        2. Drag the Scratch app to your Applications folder
+      </Step>
+      <Step title="Launch Scratch">
+        Open Scratch from your Applications folder. You may need to allow the app in System Preferences > Security & Privacy on first launch.
+      </Step>
+    </Steps>
+
+    <Note>
+      macOS may show a security warning for apps downloaded outside the App Store. Right-click the app and select "Open" to bypass this on first launch.
+    </Note>
+  </Accordion>
+</AccordionGroup>
+
+## Windows
+
+Scratch requires **Windows 10 or later**. Windows 11 users have WebView2 pre-installed.
+
+<Steps>
+  <Step title="Download the installer">
+    Download the latest `.exe` installer from the [GitHub Releases](https://github.com/erictli/scratch/releases) page.
+  </Step>
+  <Step title="Run the installer">
+    Double-click the downloaded `.exe` file. The installer will automatically download WebView2 if needed.
+  </Step>
+  <Step title="Complete installation">
+    Follow the installation wizard prompts. Scratch will launch automatically when complete.
+  </Step>
+</Steps>
+
+<Tip>
+  The Windows installer uses NSIS and creates a Start Menu shortcut for easy access.
+</Tip>
+
+## Linux
+
+Scratch is available as both **AppImage** and **.deb** packages.
+
+<Tabs>
+  <Tab title="AppImage">
+    AppImage is a universal package format that works on most Linux distributions.
+
+    <Steps>
+      <Step title="Download AppImage">
+        Download the latest `.AppImage` file from the [GitHub Releases](https://github.com/erictli/scratch/releases) page.
+      </Step>
+      <Step title="Make executable">
+        ```bash
+        chmod +x Scratch-*.AppImage
+        ```
+      </Step>
+      <Step title="Run Scratch">
+        ```bash
+        ./Scratch-*.AppImage
+        ```
+      </Step>
+    </Steps>
+
+    <Note>
+      You can move the AppImage to `~/.local/bin` or `~/Applications` for easier access.
+    </Note>
+  </Tab>
+
+  <Tab title="Debian/Ubuntu (.deb)">
+    For Debian-based distributions (Ubuntu, Linux Mint, Pop!_OS, etc.):
+
+    <Steps>
+      <Step title="Download .deb package">
+        Download the latest `.deb` file from the [GitHub Releases](https://github.com/erictli/scratch/releases) page.
+      </Step>
+      <Step title="Install with dpkg">
+        ```bash
+        sudo dpkg -i scratch_*.deb
+        ```
+      </Step>
+      <Step title="Fix dependencies (if needed)">
+        ```bash
+        sudo apt-get install -f
+        ```
+      </Step>
+      <Step title="Launch Scratch">
+        Find Scratch in your applications menu or run `scratch` from the terminal.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Build from Source
+
+Developers can build Scratch from source. This requires Node.js 18+ and Rust 1.70+.
+
+<Steps>
+  <Step title="Install prerequisites">
+    **macOS**: Install Xcode Command Line Tools
+    ```bash
+    xcode-select --install
+    ```
+
+    **Windows**: WebView2 Runtime (pre-installed on Windows 11)
+
+    **Linux**: Install build dependencies
+    ```bash
+    # Ubuntu/Debian
+    sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+    ```
+  </Step>
+
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/erictli/scratch.git
+    cd scratch
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    ```bash
+    npm install
+    ```
+  </Step>
+
+  <Step title="Run development build">
+    ```bash
+    npm run tauri dev
+    ```
+
+    Or build for production:
+    ```bash
+    npm run tauri build
+    ```
+  </Step>
+</Steps>
+
+<Tip>
+  The production build creates platform-specific installers in `src-tauri/target/release/bundle/`.
+</Tip>
+
+## Verify Installation
+
+After installing Scratch, verify it's working:
+
+<Steps>
+  <Step title="Launch the app">
+    Open Scratch from your Applications folder, Start Menu, or applications menu.
+  </Step>
+  <Step title="Check the version">
+    The current version is **0.7.1**. You can verify this in Settings > About.
+  </Step>
+  <Step title="Auto-updates">
+    Scratch checks for updates on startup (after 3s delay). You can manually check in Settings > About > "Check for Updates".
+  </Step>
+</Steps>
+
+<Note>
+  The auto-updater fetches update information from GitHub Releases. A toast notification appears when updates are available.
+</Note>
+
+## Next Steps
+
+<Card title="Quick Start Guide" icon="rocket" href="/quickstart">
+  Learn how to create your first note and explore Scratch's features
+</Card>

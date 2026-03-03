@@ -1,0 +1,203 @@
+---
+title: Wikilinks
+description: Link notes together with [[syntax]] and autocomplete suggestions
+---
+
+Wikilinks enable bidirectional linking between notes using a simple `[[Note Title]]` syntax, similar to Obsidian, Roam Research, and other knowledge management tools.
+
+## Creating Wikilinks
+
+There are three ways to create wikilinks:
+
+<Tabs>
+  <Tab title="Type [[">
+    Start typing `[[` anywhere in your note to trigger the autocomplete menu:
+
+    <Steps>
+      <Step title="Type Opening Brackets">
+        Type `[[` to activate wikilink suggestion
+      </Step>
+      <Step title="Filter Notes">
+        Start typing to filter notes by title
+      </Step>
+      <Step title="Select Note">
+        Use arrow keys to navigate, press Enter to insert
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Format Bar">
+    Use the **Brackets** button in the formatting toolbar:
+
+    1. Click the brackets icon `[[]]` in the format bar
+    2. The autocomplete menu appears
+    3. Type to filter and select a note
+  </Tab>
+  <Tab title="Slash Command">
+    Use the `/wikilink` slash command:
+
+    1. Type `/` at the start of a line
+    2. Select "Wikilink" from the menu
+    3. Type `[[` is inserted automatically
+  </Tab>
+</Tabs>
+
+## Autocomplete Suggestions
+
+The wikilink autocomplete provides intelligent note filtering:
+
+- **Case-insensitive search** - Matches titles regardless of capitalization
+- **Substring matching** - Finds notes containing your query anywhere in the title
+- **Top 10 results** - Shows the most relevant notes
+- **Keyboard navigation** - Use `↑` and `↓` arrow keys to select
+- **Escape to dismiss** - Press `Esc` to close the suggestions menu
+
+<CodeGroup>
+```markdown Example Wikilinks
+# Project Ideas
+
+See also: [[Meeting Notes]] and [[Tasks]]
+
+For technical details, check [[Architecture Overview]].
+```
+</CodeGroup>
+
+## Following Wikilinks
+
+Click any wikilink to navigate to the linked note:
+
+- **Single click** - Opens the linked note immediately (no modifier key required)
+- **Note not found** - Shows a toast message if the note doesn't exist yet
+- **Case-insensitive matching** - Links work regardless of title capitalization
+
+<Info>
+  Unlike regular links, wikilinks don't require `Cmd+Click` - just click to navigate.
+</Info>
+
+## Implementation Details
+
+Wikilinks are implemented as a custom TipTap extension:
+
+### Parsing and Rendering
+
+<CodeGroup>
+```typescript Wikilink.ts (Excerpt)
+export const Wikilink = Node.create<object, WikilinkStorage>({
+  name: "wikilink",
+  group: "inline",
+  inline: true,
+  atom: true,
+
+  markdownTokenizer: {
+    name: "wikilink",
+    level: "inline" as const,
+    start: "[[",
+    tokenize(src: string, _tokens: MarkdownToken[]) {
+      const match = src.match(/^\[\[([^\]]+?)\]\]/);
+      if (!match) return undefined;
+      return {
+        type: "wikilink",
+        raw: match[0],
+        text: match[1],
+      };
+    },
+  },
+
+  parseMarkdown(token: MarkdownToken, helpers) {
+    return helpers.createNode("wikilink", { noteTitle: token.text });
+  },
+
+  renderMarkdown(node: JSONContent) {
+    return `[[${node.attrs?.noteTitle ?? ""}]]`;
+  },
+});
+```
+</CodeGroup>
+
+### Suggestion Logic
+
+The autocomplete system uses TipTap's Suggestion plugin:
+
+<CodeGroup>
+```typescript WikilinkSuggestion.tsx (Excerpt)
+export const WikilinkSuggestion = Extension.create({
+  name: "wikilinkSuggestion",
+
+  addProseMirrorPlugins() {
+    return [
+      Suggestion<NoteMetadata>({
+        editor: this.editor,
+        char: "[[",
+        pluginKey: wikilinkSuggestionPluginKey,
+        allowSpaces: true,
+        startOfLine: false,
+
+        allow: ({ editor }) => {
+          return (
+            !editor.isActive("codeBlock") &&
+            !editor.isActive("frontmatter") &&
+            !editor.isActive("code")
+          );
+        },
+
+        items: ({ query }) => {
+          const notes = (this.editor.storage as any).wikilink?.notes;
+          if (!notes) return [];
+          const q = query.toLowerCase();
+          return notes
+            .filter((note) => note.title.toLowerCase().includes(q))
+            .slice(0, 10);
+        },
+
+        command: ({ editor, range, props: note }) => {
+          editor
+            .chain()
+            .focus()
+            .deleteRange(range)
+            .insertContent({
+              type: "wikilink",
+              attrs: { noteTitle: note.title },
+            })
+            .run();
+        },
+      }),
+    ];
+  },
+});
+```
+</CodeGroup>
+
+## Limitations
+
+<Warning>
+  Wikilinks do **not** support titles containing `]` characters (e.g., `[[Note [v2]]]` will not parse correctly).
+</Warning>
+
+## Use Cases
+
+<CardGroup cols={2}>
+  <Card title="Meeting Notes" icon="users">
+    Link action items to project notes
+  </Card>
+  <Card title="Zettelkasten" icon="brain">
+    Build a network of interconnected ideas
+  </Card>
+  <Card title="Documentation" icon="book">
+    Cross-reference related documentation pages
+  </Card>
+  <Card title="Research" icon="flask">
+    Connect research papers, citations, and insights
+  </Card>
+</CardGroup>
+
+## Future Enhancements
+
+Potential future improvements to wikilinks:
+
+- **Backlinks panel** - See all notes linking to the current note
+- **Graph view** - Visualize note connections
+- **Auto-create notes** - Create linked notes that don't exist yet
+- **Alias support** - Display different text than the note title (`[[Note Title|Display Text]]`)
+
+<Tip>
+  Combine wikilinks with **Search** (`Cmd+Shift+F`) to navigate your knowledge graph efficiently.
+</Tip>

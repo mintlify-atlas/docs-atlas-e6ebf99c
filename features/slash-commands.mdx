@@ -1,0 +1,293 @@
+---
+title: Slash Commands
+description: Quick formatting with / commands for blocks, headings, lists, and more
+---
+
+Slash commands provide a fast, keyboard-driven way to insert blocks and format content without reaching for the toolbar.
+
+## How to Use
+
+Type `/` at the start of a line to open the slash command menu:
+
+<Steps>
+  <Step title="Type /">
+    Press `/` at the beginning of a new line or paragraph
+  </Step>
+  <Step title="Filter Commands">
+    Start typing to filter available commands (e.g., `/head` shows heading options)
+  </Step>
+  <Step title="Select Command">
+    Use arrow keys (`↑` `↓`) to navigate, press `Enter` to insert
+  </Step>
+  <Step title="Escape to Close">
+    Press `Esc` to dismiss the menu without inserting
+  </Step>
+</Steps>
+
+<Info>
+  Slash commands only work at the **start of a line** and are disabled inside code blocks.
+</Info>
+
+## Available Commands
+
+### Text & Headings
+
+<AccordionGroup>
+  <Accordion title="Text" icon="paragraph">
+    **Aliases**: `paragraph`, `body`, `plain`, `normal`
+
+    Converts the current block to plain body text (removes heading/list formatting).
+  </Accordion>
+
+  <Accordion title="Heading 1" icon="heading">
+    **Aliases**: `h1`, `heading`, `title`
+
+    Inserts a large section heading (equivalent to `# Heading` in markdown).
+  </Accordion>
+
+  <Accordion title="Heading 2" icon="heading">
+    **Aliases**: `h2`, `heading`, `subtitle`
+
+    Inserts a medium section heading (equivalent to `## Heading` in markdown).
+  </Accordion>
+
+  <Accordion title="Heading 3" icon="heading">
+    **Aliases**: `h3`, `heading`
+
+    Inserts a small section heading (equivalent to `### Heading` in markdown).
+  </Accordion>
+
+  <Accordion title="Heading 4" icon="heading">
+    **Aliases**: `h4`, `heading`
+
+    Inserts the smallest section heading (equivalent to `#### Heading` in markdown).
+  </Accordion>
+</AccordionGroup>
+
+### Lists
+
+<AccordionGroup>
+  <Accordion title="Bullet List" icon="list">
+    **Aliases**: `ul`, `unordered`, `list`
+
+    Creates an unordered list with bullet points.
+
+    ```markdown
+    - First item
+    - Second item
+    - Third item
+    ```
+  </Accordion>
+
+  <Accordion title="Numbered List" icon="list-ol">
+    **Aliases**: `ol`, `ordered`, `list`, `numbered`
+
+    Creates a numbered list.
+
+    ```markdown
+    1. First item
+    2. Second item
+    3. Third item
+    ```
+  </Accordion>
+
+  <Accordion title="Task List" icon="square-check">
+    **Aliases**: `todo`, `checklist`, `checkbox`
+
+    Creates a list with interactive checkboxes.
+
+    ```markdown
+    - [ ] Task 1
+    - [x] Task 2 (completed)
+    - [ ] Task 3
+    ```
+  </Accordion>
+</AccordionGroup>
+
+### Blocks
+
+<AccordionGroup>
+  <Accordion title="Blockquote" icon="quote">
+    **Aliases**: `quote`
+
+    Creates a block quotation for highlighting text.
+
+    ```markdown
+    > This is a quote.
+    > It can span multiple lines.
+    ```
+  </Accordion>
+
+  <Accordion title="Code Block" icon="code">
+    **Aliases**: `code`, `fenced`, `pre`
+
+    Inserts a fenced code block for displaying code snippets.
+
+    ````markdown
+    ```
+    function example() {
+      return "Hello, world!";
+    }
+    ```
+    ````
+  </Accordion>
+
+  <Accordion title="Horizontal Rule" icon="minus">
+    **Aliases**: `divider`, `separator`, `hr`, `line`
+
+    Inserts a horizontal divider line.
+
+    ```markdown
+    ---
+    ```
+  </Accordion>
+</AccordionGroup>
+
+### Rich Content
+
+<AccordionGroup>
+  <Accordion title="Image" icon="image">
+    **Aliases**: `picture`, `photo`, `img`
+
+    Opens the image file picker to insert an image from disk. Images are automatically copied to the `assets/` folder.
+
+    <Note>
+      This command triggers the same image picker as the toolbar button.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Table" icon="table">
+    **Aliases**: `grid`
+
+    Inserts a 3×3 table with a header row.
+
+    ```markdown
+    | Header 1 | Header 2 | Header 3 |
+    |----------|----------|----------|
+    |          |          |          |
+    |          |          |          |
+    ```
+  </Accordion>
+
+  <Accordion title="Wikilink" icon="brackets">
+    **Aliases**: `link`, `note`, `wikilink`, `[[`
+
+    Inserts `[[` to trigger wikilink autocomplete for linking to other notes.
+
+    See [Wikilinks](/features/wikilinks) for more details.
+  </Accordion>
+</AccordionGroup>
+
+## Intelligent Filtering
+
+The slash command menu uses fuzzy matching across multiple fields:
+
+- **Title** - Matches the command name (e.g., "Heading 1")
+- **Description** - Matches the description text (e.g., "Large section heading")
+- **Aliases** - Matches alternative names (e.g., `h1`, `title`, `heading`)
+
+<Tabs>
+  <Tab title="Example: /h">
+    Typing `/h` shows:
+    - Heading 1, 2, 3, 4
+    - Horizontal Rule (alias: `hr`)
+  </Tab>
+  <Tab title="Example: /list">
+    Typing `/list` shows:
+    - Bullet List
+    - Numbered List
+    - Task List
+  </Tab>
+  <Tab title="Example: /code">
+    Typing `/code` shows:
+    - Code Block
+  </Tab>
+</Tabs>
+
+## Implementation
+
+Slash commands are implemented as a TipTap extension using the Suggestion plugin:
+
+<CodeGroup>
+```typescript SlashCommand.tsx (Excerpt)
+const SLASH_COMMANDS: SlashCommandItem[] = [
+  {
+    title: "Heading 1",
+    description: "Large section heading",
+    icon: <Heading1Icon />,
+    aliases: ["h1", "heading", "title"],
+    command: (editor) => {
+      editor.chain().focus().toggleHeading({ level: 1 }).run();
+    },
+  },
+  {
+    title: "Code Block",
+    description: "Fenced code block",
+    icon: <CodeIcon />,
+    aliases: ["code", "fenced", "pre"],
+    command: (editor) => {
+      editor.chain().focus().toggleCodeBlock().run();
+    },
+  },
+  // ... more commands
+];
+
+export const SlashCommand = Extension.create({
+  name: "slashCommand",
+
+  addProseMirrorPlugins() {
+    return [
+      Suggestion<SlashCommandItem>({
+        editor: this.editor,
+        char: "/",
+        pluginKey: slashCommandPluginKey,
+        allowSpaces: false,
+        startOfLine: true,
+
+        allow: ({ editor }) => {
+          return (
+            !editor.isActive("codeBlock") && !editor.isActive("frontmatter")
+          );
+        },
+
+        items: ({ query }) => {
+          const q = query.toLowerCase();
+          return SLASH_COMMANDS.filter(
+            (item) =>
+              item.title.toLowerCase().includes(q) ||
+              item.description.toLowerCase().includes(q) ||
+              item.aliases.some((alias) => alias.includes(q)),
+          );
+        },
+
+        command: ({ editor, range, props: item }) => {
+          editor.chain().focus().deleteRange(range).run();
+          item.command(editor);
+        },
+      }),
+    ];
+  },
+});
+```
+</CodeGroup>
+
+## Tips
+
+<CardGroup cols={2}>
+  <Card title="Fast Navigation" icon="gauge">
+    Use slash commands to format without leaving the keyboard
+  </Card>
+  <Card title="Aliases" icon="tags">
+    Type short aliases like `/h1`, `/ul`, `/hr` for speed
+  </Card>
+  <Card title="Fuzzy Search" icon="magnifying-glass">
+    Partial matches work - try `/quo` for Blockquote
+  </Card>
+  <Card title="Escape Hatch" icon="circle-xmark">
+    Press `Esc` if you accidentally trigger the menu
+  </Card>
+</CardGroup>
+
+<Tip>
+  Combine slash commands with [keyboard shortcuts](/features/markdown-editing#text-formatting) for maximum efficiency.
+</Tip>

@@ -1,0 +1,194 @@
+---
+title: Focus Mode
+description: Distraction-free writing with animated sidebar and toolbar fade
+---
+
+Focus Mode eliminates visual distractions by hiding the sidebar, toolbar, and other UI elements, creating a zen-like writing environment.
+
+## Activation
+
+Enter Focus Mode using the keyboard shortcut or command palette:
+
+<Tabs>
+  <Tab title="Keyboard Shortcut">
+    Press `Cmd+Shift+Enter` (Mac) or `Ctrl+Shift+Enter` (Windows/Linux) to toggle Focus Mode on and off.
+  </Tab>
+  <Tab title="Command Palette">
+    1. Open the command palette with `Cmd+P` (Mac) or `Ctrl+P` (Windows/Linux)
+    2. Type "focus" to filter commands
+    3. Select "Enter Focus Mode" or "Exit Focus Mode"
+  </Tab>
+</Tabs>
+
+<Note>
+  Focus Mode requires an open note. If no note is selected, the shortcut has no effect.
+</Note>
+
+## What Happens in Focus Mode
+
+When Focus Mode activates:
+
+<Steps>
+  <Step title="Sidebar Fades Out">
+    The sidebar slides out with a smooth opacity transition over 500ms
+  </Step>
+  <Step title="Toolbar Disappears">
+    The formatting toolbar and title bar buttons fade out after a 500ms delay with a 1000ms transition
+  </Step>
+  <Step title="Content Centers">
+    Your note content remains, centered and distraction-free
+  </Step>
+</Steps>
+
+### Visual Behavior
+
+Focus Mode uses carefully choreographed CSS transitions:
+
+<CodeGroup>
+```tsx Editor.tsx (Focus Mode Styling)
+<div
+  className={`transition-all duration-500 ease-out overflow-hidden ${
+    !sidebarVisible || focusMode
+      ? "opacity-0 -translate-x-4 w-0 pointer-events-none"
+      : "opacity-100 translate-x-0 w-64"
+  }`}
+>
+  <Sidebar />
+</div>
+
+<div
+  className={`titlebar-no-drag flex items-center gap-1 min-w-0 transition-opacity duration-1000 delay-500 ${
+    focusMode ? "opacity-0 pointer-events-none" : "opacity-100"
+  }`}
+>
+  {/* Toolbar buttons */}
+</div>
+
+<div
+  className={`${
+    focusMode || sourceMode
+      ? "opacity-0 max-h-0 overflow-hidden pointer-events-none"
+      : "opacity-100 max-h-20"
+  } ${hasTransitioned ? "transition-all duration-1000 delay-500" : ""}`}
+>
+  <FormatBar />
+</div>
+```
+</CodeGroup>
+
+## Exiting Focus Mode
+
+Return to the full interface:
+
+<CardGroup cols={2}>
+  <Card title="Keyboard Shortcut" icon="keyboard">
+    Press `Cmd+Shift+Enter` (Mac) / `Ctrl+Shift+Enter` (Windows/Linux) again
+  </Card>
+  <Card title="Escape Key" icon="circle-xmark">
+    Press `Esc` when **not** actively editing (cursor outside the editor)
+  </Card>
+  <Card title="Command Palette" icon="bars">
+    Open `Cmd+P` / `Ctrl+P` and select "Exit Focus Mode"
+  </Card>
+  <Card title="Sidebar Restored" icon="sidebar">
+    Exiting Focus Mode always restores the sidebar
+  </Card>
+</CardGroup>
+
+<Info>
+  When you exit Focus Mode, the sidebar automatically becomes visible again, even if it was hidden before entering Focus Mode.
+</Info>
+
+## Implementation Details
+
+Focus Mode is controlled by a single `focusMode` state variable in `App.tsx`:
+
+<CodeGroup>
+```tsx App.tsx (Focus Mode Toggle)
+const [focusMode, setFocusMode] = useState(false);
+
+const toggleFocusMode = useCallback(() => {
+  setFocusMode((prev) => {
+    // Don't enter focus mode without a selected note
+    if (!prev && !selectedNoteId) return prev;
+    if (prev) {
+      // Exiting focus mode — always restore sidebar
+      setSidebarVisible(true);
+    }
+    return !prev;
+  });
+}, [selectedNoteId]);
+
+// Keyboard shortcut handler
+useEffect(() => {
+  const handleKeyDown = (e: KeyboardEvent) => {
+    // Cmd+Shift+Enter - Toggle focus mode
+    if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key === "Enter") {
+      e.preventDefault();
+      toggleFocusMode();
+      return;
+    }
+
+    // Escape exits focus mode when not in editor
+    if (e.key === "Escape" && focusMode && !isInEditor) {
+      e.preventDefault();
+      toggleFocusMode();
+      return;
+    }
+  };
+  document.addEventListener("keydown", handleKeyDown);
+  return () => document.removeEventListener("keydown", handleKeyDown);
+}, [toggleFocusMode, focusMode]);
+```
+</CodeGroup>
+
+## Interaction with Other Modes
+
+### Source Mode
+
+Focus Mode works seamlessly with [Markdown Source Mode](/features/markdown-editing#markdown-source-mode):
+
+- The format bar hides in **both** Focus Mode and Source Mode
+- You can enter Focus Mode while in Source Mode and vice versa
+- The toolbar remains hidden until you exit both modes
+
+### Sidebar Toggle
+
+Focus Mode overrides manual sidebar visibility:
+
+- Entering Focus Mode hides the sidebar regardless of its previous state
+- Exiting Focus Mode **always** shows the sidebar
+- The sidebar toggle (`Cmd+\`) is disabled while in Focus Mode
+
+## Use Cases
+
+<CardGroup cols={2}>
+  <Card title="Long-Form Writing" icon="book">
+    Write articles, essays, or documentation without distractions
+  </Card>
+  <Card title="Drafting" icon="pen">
+    Focus on getting ideas down without fiddling with formatting
+  </Card>
+  <Card title="Editing" icon="pencil">
+    Review and revise content with a clean, minimal interface
+  </Card>
+  <Card title="Presenting" icon="presentation-screen">
+    Display notes in meetings without showing the full UI
+  </Card>
+</CardGroup>
+
+## Accessibility
+
+<Warning>
+  When using Focus Mode with screen readers, note that the sidebar and toolbar are hidden with `pointer-events-none` and `opacity-0`, which may affect navigation announcements.
+</Warning>
+
+## Tips
+
+<Tip>
+  **Pro Tip**: Combine Focus Mode with a **Wide** or **Full** page width (Settings → Appearance → Page Width) for an immersive writing experience on large displays.
+</Tip>
+
+<Tip>
+  Use `Esc` to quickly exit Focus Mode without remembering the full keyboard shortcut.
+</Tip>

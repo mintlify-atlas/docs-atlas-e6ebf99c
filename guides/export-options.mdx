@@ -1,0 +1,459 @@
+---
+title: Copy & Export Options
+description: Export notes to Markdown, Plain Text, HTML, and PDF formats
+---
+
+Scratch provides flexible export options through the **Copy & Export** menu, accessible via `Cmd+Shift+C` or the toolbar button.
+
+## Copy & Export Menu
+
+The Copy & Export menu offers four formats:
+
+1. **Markdown** - Raw Markdown source with all formatting
+2. **Plain Text** - Stripped formatting for pasting into emails or plain text apps
+3. **HTML** - Rendered HTML for pasting into rich text editors
+4. **PDF** - Printable PDF via your browser's print dialog
+
+<Tip>
+  The menu also includes a **Download Markdown** option to save the current note as a standalone `.md` file.
+</Tip>
+
+## Copy as Markdown
+
+### What It Does
+
+Copies the current note's **raw Markdown source** to your clipboard.
+
+### Example Output
+
+```markdown
+# Meeting Notes - Q1 Planning
+
+## Attendees
+- Alice (Product)
+- Bob (Engineering)
+- Carol (Design)
+
+## Action Items
+- [ ] Draft project timeline
+- [ ] Review design mockups
+- [ ] Schedule follow-up
+
+## Notes
+**Key decision:** We'll use Figma for prototypes.
+
+> "Let's keep this simple and iterate quickly." - Alice
+
+Next meeting: [[2024-03-10]]
+```
+
+### Use Cases
+
+- **Paste into another Markdown editor** (Obsidian, Typora, VS Code)
+- **Share notes via Slack/Discord** (with Markdown support)
+- **Archive notes** in version control (Git, GitHub)
+- **Convert to other formats** using Pandoc
+
+### How to Use
+
+<Steps>
+  <Step title="Open Copy & Export Menu">
+    Press `Cmd+Shift+C` or click the **Share** button (↗) in the editor toolbar.
+  </Step>
+  
+  <Step title="Select 'Copy as Markdown'">
+    Click the Markdown option (📝 icon).
+  </Step>
+  
+  <Step title="Paste Anywhere">
+    Press `Cmd+V` to paste the Markdown source.
+  </Step>
+</Steps>
+
+<Note>
+  Scratch cleans up non-breaking spaces (`&nbsp;`) and HTML entities that TipTap inserts (especially in table cells) before copying.
+</Note>
+
+## Copy as Plain Text
+
+### What It Does
+
+Strips all Markdown formatting and copies **plain text only** to your clipboard.
+
+### Example Output
+
+From the same note:
+
+```
+Meeting Notes - Q1 Planning
+
+Attendees
+Alice (Product)
+Bob (Engineering)
+Carol (Design)
+
+Action Items
+Draft project timeline
+Review design mockups
+Schedule follow-up
+
+Notes
+Key decision: We'll use Figma for prototypes.
+
+"Let's keep this simple and iterate quickly." - Alice
+
+Next meeting: 2024-03-10
+```
+
+### What Gets Stripped
+
+- **Headings** - `#` markers removed, text remains
+- **Bold/Italic** - `**bold**`, `*italic*` → plain text
+- **Links** - `[text](url)` → `text` (URL discarded)
+- **Wikilinks** - `[[Note]]` → `Note`
+- **Images** - `![alt](url)` → `alt` text
+- **Code** - Backticks removed, code text remains
+- **Lists** - Bullets and numbers removed, items remain
+- **Tables** - Converted to plain text (pipe separators removed)
+- **Blockquotes** - `>` prefix removed
+
+### Use Cases
+
+- **Paste into emails** (no formatting clutter)
+- **Copy to non-Markdown apps** (Apple Notes, Evernote)
+- **Plain text backups** (for archival or search)
+- **Word count tools** (formatting doesn't interfere)
+
+### How to Use
+
+<Steps>
+  <Step title="Open Copy & Export Menu">
+    Press `Cmd+Shift+C`.
+  </Step>
+  
+  <Step title="Select 'Copy as Plain Text'">
+    Click the Plain Text option (📄 icon).
+  </Step>
+  
+  <Step title="Paste Anywhere">
+    Press `Cmd+V` - all formatting is gone.
+  </Step>
+</Steps>
+
+<Tip>
+  Plain text export uses a custom Markdown stripper that preserves paragraph breaks and list structure while removing all syntax.
+</Tip>
+
+## Copy as HTML
+
+### What It Does
+
+Copies **rendered HTML** of the current note to your clipboard.
+
+### Example Output
+
+```html
+<h1>Meeting Notes - Q1 Planning</h1>
+<h2>Attendees</h2>
+<ul>
+  <li>Alice (Product)</li>
+  <li>Bob (Engineering)</li>
+  <li>Carol (Design)</li>
+</ul>
+<h2>Action Items</h2>
+<ul class="task-list">
+  <li><input type="checkbox" disabled> Draft project timeline</li>
+  <li><input type="checkbox" disabled> Review design mockups</li>
+  <li><input type="checkbox" disabled> Schedule follow-up</li>
+</ul>
+<h2>Notes</h2>
+<p><strong>Key decision:</strong> We'll use Figma for prototypes.</p>
+<blockquote>
+  <p>"Let's keep this simple and iterate quickly." - Alice</p>
+</blockquote>
+<p>Next meeting: <a href="#">2024-03-10</a></p>
+```
+
+### Use Cases
+
+- **Paste into rich text editors** (Google Docs, Microsoft Word)
+- **Embed in websites** (WordPress, Notion)
+- **Email newsletters** (formatted content)
+- **Convert to other formats** (HTML → DOCX via Pandoc)
+
+### How to Use
+
+<Steps>
+  <Step title="Open Copy & Export Menu">
+    Press `Cmd+Shift+C`.
+  </Step>
+  
+  <Step title="Select 'Copy as HTML'">
+    Click the HTML option (🌐 icon).
+  </Step>
+  
+  <Step title="Paste into Rich Text Editor">
+    Press `Cmd+V` in Google Docs, Word, or your email client.
+  </Step>
+</Steps>
+
+<Note>
+  HTML export includes TipTap's editor classes. You may want to clean them up with an HTML sanitizer for production use.
+</Note>
+
+## Export as PDF
+
+### What It Does
+
+Opens your **browser's print dialog** with the note pre-formatted for printing or saving as PDF.
+
+### Features
+
+- **Clean layout** - Optimized for print (no sidebar, toolbar, or UI)
+- **Typography** - Uses your editor font settings
+- **Page breaks** - Intelligent breaks for headings
+- **Filename** - Defaults to note title
+
+### How to Use
+
+<Steps>
+  <Step title="Open Copy & Export Menu">
+    Press `Cmd+Shift+C`.
+  </Step>
+  
+  <Step title="Select 'Export as PDF'">
+    Click the PDF option (📥 icon).
+  </Step>
+  
+  <Step title="Configure Print Settings">
+    In the print dialog:
+    - **Destination:** Save as PDF
+    - **Layout:** Portrait
+    - **Margins:** Default or Custom
+  </Step>
+  
+  <Step title="Save PDF">
+    Click **Save** and choose a location.
+  </Step>
+</Steps>
+
+### Print Dialog Options
+
+| Setting | Recommendation |
+|---------|----------------|
+| **Destination** | Save as PDF (not "Print") |
+| **Pages** | All (or select range) |
+| **Layout** | Portrait (or Landscape for tables) |
+| **Margins** | Default (1 inch) |
+| **Background graphics** | Off (cleaner output) |
+
+<Tip>
+  For professional PDFs, adjust your editor font settings first (Settings → Appearance → Editor Typography). Serif fonts work well for print.
+</Tip>
+
+### PDF Styling
+
+The PDF uses browser print media queries for clean output:
+
+- **No UI elements** - Sidebar, toolbar, and buttons are hidden
+- **Optimized typography** - Readable line height and font size
+- **Print-friendly colors** - High contrast for black-and-white printing
+
+### Limitations
+
+- **No custom headers/footers** - Use browser print settings to add page numbers
+- **No watermarks** - Add them in post-processing (Adobe Acrobat, Preview)
+- **Images require network** - If images are hosted remotely, they must be accessible during print
+
+<Warning>
+  PDF export relies on the browser's print engine. Layout may vary between browsers (Safari, Chrome, Firefox). Test with your preferred browser.
+</Warning>
+
+## Download as Markdown
+
+### What It Does
+
+Saves the current note as a **standalone `.md` file** to your Downloads folder.
+
+### How to Use
+
+<Steps>
+  <Step title="Open Copy & Export Menu">
+    Press `Cmd+Shift+C`.
+  </Step>
+  
+  <Step title="Select 'Download Markdown'">
+    Click the Download option (💾 icon).
+  </Step>
+  
+  <Step title="Choose Location">
+    A file picker opens. Select a folder and filename.
+  </Step>
+  
+  <Step title="Save">
+    Click **Save** - the file is written to disk.
+  </Step>
+</Steps>
+
+### Use Cases
+
+- **Share individual notes** (email attachment, Slack upload)
+- **Archive snapshots** (before major edits)
+- **Migrate to another app** (export all notes as `.md` files)
+- **Offline backups** (keep local copies outside the notes folder)
+
+<Note>
+  Downloaded files are **not linked** to your notes folder. Edits to the downloaded file don't affect the original note.
+</Note>
+
+## Keyboard Shortcuts
+
+All export options are accessible via keyboard:
+
+| Action | Shortcut |
+|--------|----------|
+| Open Copy & Export Menu | `Cmd+Shift+C` |
+| Copy as Markdown | (Select from menu) |
+| Copy as Plain Text | (Select from menu) |
+| Copy as HTML | (Select from menu) |
+| Export as PDF | (Select from menu) |
+| Download Markdown | (Select from menu) |
+
+<Tip>
+  On Windows and Linux, use `Ctrl+Shift+C` instead of `Cmd+Shift+C`.
+</Tip>
+
+## Clipboard Integration
+
+Scratch uses Tauri's `clipboard-manager` plugin for reliable clipboard access:
+
+### Platform-Specific Behavior
+
+- **macOS:** Uses NSPasteboard API
+- **Windows:** Uses Windows Clipboard API
+- **Linux:** Uses X11 or Wayland clipboard (requires clipboard manager)
+
+### Clipboard Formats
+
+| Export Option | Clipboard Format |
+|---------------|------------------|
+| Markdown | `text/plain` |
+| Plain Text | `text/plain` |
+| HTML | `text/html` (rich text) |
+
+<Note>
+  HTML export uses both `text/plain` and `text/html` clipboard formats. Apps that support rich text (Google Docs, Word) use HTML; others fall back to plain text.
+</Note>
+
+## Advanced: Custom Export Scripts
+
+For custom export workflows, access notes directly from the file system:
+
+### Example: Export All Notes to PDF
+
+```bash
+#!/bin/bash
+# export-all-pdf.sh - Convert all notes to PDF using Pandoc
+
+NOTES_DIR="$HOME/Documents/Notes"
+OUTPUT_DIR="$HOME/Documents/Notes-PDF"
+
+mkdir -p "$OUTPUT_DIR"
+
+find "$NOTES_DIR" -name "*.md" -type f | while read -r note; do
+  filename=$(basename "$note" .md)
+  pandoc "$note" -o "$OUTPUT_DIR/$filename.pdf" \
+    --pdf-engine=xelatex \
+    --variable geometry:margin=1in
+  echo "Exported: $filename.pdf"
+done
+```
+
+### Example: Export to DOCX
+
+```bash
+# Convert a note to DOCX
+pandoc "Meeting Notes.md" -o "Meeting Notes.docx"
+```
+
+### Example: Export to HTML (Standalone)
+
+```bash
+# Convert a note to standalone HTML with CSS
+pandoc "Project Ideas.md" -o "Project Ideas.html" \
+  --standalone \
+  --css=style.css
+```
+
+<Tip>
+  Pandoc supports 40+ formats including EPUB, LaTeX, RTF, and AsciiDoc. Use it for advanced conversions.
+</Tip>
+
+## Batch Export
+
+Scratch doesn't have a built-in "Export All" feature, but you can use Git or file sync:
+
+### Via Git
+
+Your notes folder is already a backup if you use Git:
+
+```bash
+cd ~/Documents/Notes
+git archive --format=zip --output=notes-backup.zip HEAD
+```
+
+### Via Zip
+
+Create a zip archive of your notes folder:
+
+```bash
+zip -r notes-backup.zip ~/Documents/Notes -x "*.git*" "*.scratch*"
+```
+
+### Via Cloud Sync
+
+Move your notes folder to Dropbox, iCloud Drive, or Google Drive for automatic cloud backups.
+
+## Troubleshooting
+
+### "Failed to copy" Error
+
+**Cause:** Clipboard access denied (Linux).
+
+**Fix:** Install a clipboard manager (`xclip`, `xsel`, `wl-clipboard`).
+
+### PDF Export Shows Blank Page
+
+**Cause:** Images failed to load during print.
+
+**Fix:** Ensure images are local (in `assets/` folder) or accessible online.
+
+### HTML Paste Loses Formatting
+
+**Cause:** Target app doesn't support rich text.
+
+**Fix:** Use "Copy as Markdown" and paste into a Markdown-aware app.
+
+### Downloaded Markdown File Is Corrupted
+
+**Cause:** Special characters in filename.
+
+**Fix:** Rename the note with a simpler title before downloading.
+
+## Best Practices
+
+1. **Export before major edits** - Download a Markdown snapshot as a backup
+2. **Use Markdown for portability** - Markdown files work everywhere
+3. **Use HTML for presentation** - Google Docs, Notion, WordPress
+4. **Use PDF for archival** - Print-friendly, preserves formatting
+5. **Automate with scripts** - Use Pandoc for batch conversions
+
+<Warning>
+  Exported files are **static snapshots**. If you edit the original note in Scratch, the exported version is not updated.
+</Warning>
+
+## Related Features
+
+- **[External Editors](/guides/external-editors)** - Edit notes outside Scratch
+- **[Multi-Device Sync](/guides/multi-device-sync)** - Use Git to sync notes across devices
+- **[Organizing Notes](/guides/organizing-notes)** - File structure and naming conventions

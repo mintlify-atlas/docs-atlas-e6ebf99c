@@ -1,0 +1,285 @@
+---
+title: Building from Source
+description: Complete instructions for building Scratch from source code
+---
+
+## Prerequisites
+
+Before building Scratch, ensure you have the following installed:
+
+### Required Tools
+
+<Steps>
+  <Step title="Node.js 18+">
+    Download and install from [nodejs.org](https://nodejs.org/) or use a version manager like nvm:
+    
+    ```bash
+    node --version  # Should be 18.0.0 or higher
+    ```
+  </Step>
+
+  <Step title="Rust 1.70+">
+    Install via rustup (recommended):
+    
+    ```bash
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+    rustc --version  # Should be 1.70.0 or higher
+    ```
+  </Step>
+</Steps>
+
+### Platform-Specific Requirements
+
+<CodeGroup>
+
+```bash macOS
+# Xcode Command Line Tools
+xcode-select --install
+
+# Verify installation
+xcode-select -p
+```
+
+```bash Windows
+# WebView2 Runtime (pre-installed on Windows 11)
+# For Windows 10, download from:
+# https://developer.microsoft.com/en-us/microsoft-edge/webview2/
+
+# Verify WebView2 is installed
+reg query "HKLM\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+```
+
+```bash Linux
+# Ubuntu/Debian dependencies
+sudo apt update
+sudo apt install libwebkit2gtk-4.1-dev \
+  build-essential \
+  curl \
+  wget \
+  file \
+  libssl-dev \
+  libayatana-appindicator3-dev \
+  librsvg2-dev
+
+# Fedora dependencies
+sudo dnf install webkit2gtk4.1-devel \
+  openssl-devel \
+  curl \
+  wget \
+  file \
+  libappindicator-gtk3-devel \
+  librsvg2-devel
+
+# Arch Linux dependencies
+sudo pacman -S webkit2gtk \
+  base-devel \
+  curl \
+  wget \
+  file \
+  openssl \
+  appmenu-gtk-module \
+  gtk3 \
+  libappindicator-gtk3 \
+  librsvg
+```
+
+</CodeGroup>
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/erictli/scratch.git
+cd scratch
+```
+
+## Install Dependencies
+
+Install Node.js dependencies:
+
+```bash
+npm install
+```
+
+<Note>
+  The first build will also download and compile Rust dependencies, which may take several minutes.
+</Note>
+
+## Development Build
+
+### Run in Development Mode
+
+Start the app with hot-reload enabled:
+
+```bash
+npm run tauri dev
+```
+
+This command:
+- Starts the Vite dev server for the frontend
+- Compiles the Rust backend
+- Launches the app in development mode
+- Enables hot-reload for both frontend and backend changes
+
+### Frontend Only (Optional)
+
+To develop the frontend UI without the Tauri backend:
+
+```bash
+npm run dev
+```
+
+<Warning>
+  This mode is useful for UI development but Tauri commands will not work.
+</Warning>
+
+## Production Build
+
+### Build Release Binary
+
+<Steps>
+  <Step title="Build the application">
+    ```bash
+    npm run tauri build
+    ```
+    
+    This compiles both the frontend and backend with optimizations enabled.
+  </Step>
+
+  <Step title="Locate the binaries">
+    Built applications are located in `src-tauri/target/release/bundle/`:
+    
+    - **macOS**: `dmg/` and `macos/`
+    - **Windows**: `nsis/` (installer) and `msi/`
+    - **Linux**: `appimage/` and `deb/`
+  </Step>
+</Steps>
+
+### Platform-Specific Builds
+
+<CodeGroup>
+
+```bash macOS Universal Binary
+# Build for both Intel and Apple Silicon
+npm run tauri build -- --target universal-apple-darwin
+
+# Output: src-tauri/target/universal-apple-darwin/release/bundle/
+```
+
+```bash Windows (x64)
+# Build 64-bit Windows installer
+npm run tauri build
+
+# Output: src-tauri/target/release/bundle/nsis/
+```
+
+```bash Linux (AppImage and .deb)
+# Build both AppImage and Debian package
+npm run tauri build
+
+# Outputs:
+# - src-tauri/target/release/bundle/appimage/
+# - src-tauri/target/release/bundle/deb/
+```
+
+</CodeGroup>
+
+## Development Commands
+
+### Frontend Commands
+
+<CodeGroup>
+
+```bash Vite Dev Server
+# Start frontend development server only
+npm run dev
+
+# Server runs on http://localhost:1420
+```
+
+```bash Build Frontend
+# Compile TypeScript and build with Vite
+npm run build
+
+# Output: dist/
+```
+
+```bash Preview Build
+# Preview production build locally
+npm run preview
+```
+
+</CodeGroup>
+
+### Tauri Commands
+
+<CodeGroup>
+
+```bash Development
+# Run full app in development mode
+npm run tauri dev
+```
+
+```bash Production Build
+# Build optimized release binary
+npm run tauri build
+```
+
+```bash Info
+# Display Tauri environment information
+npm run tauri info
+```
+
+</CodeGroup>
+
+## Troubleshooting
+
+### Build Fails on macOS
+
+**Issue**: `xcode-select: error: tool 'xcodebuild' requires Xcode`
+
+**Solution**: Install Xcode Command Line Tools:
+```bash
+xcode-select --install
+```
+
+### Build Fails on Windows
+
+**Issue**: WebView2 not found
+
+**Solution**: Install WebView2 Runtime from [Microsoft](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
+
+### Build Fails on Linux
+
+**Issue**: Missing development libraries
+
+**Solution**: Install required system dependencies (see Platform-Specific Requirements above)
+
+### Rust Compilation Errors
+
+**Issue**: Outdated Rust toolchain
+
+**Solution**: Update Rust:
+```bash
+rustup update stable
+```
+
+### Node Module Issues
+
+**Issue**: Dependency conflicts or corrupted modules
+
+**Solution**: Clean install:
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Architecture" icon="sitemap" href="/developer/architecture">
+    Learn about Scratch's technical architecture
+  </Card>
+  <Card title="Contributing" icon="code-pull-request" href="/developer/contributing">
+    Read the contributing guidelines
+  </Card>
+</CardGroup>

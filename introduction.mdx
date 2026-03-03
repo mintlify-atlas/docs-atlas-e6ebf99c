@@ -1,0 +1,100 @@
+---
+title: Introduction
+description: A minimalist, offline-first markdown note-taking app for macOS, Windows, and Linux
+---
+
+# Welcome to Scratch
+
+Scratch is a minimalist, offline-first markdown note-taking app designed for distraction-free writing. Your notes are stored as plain `.md` files you own—no cloud, no account, no internet required.
+
+<CardGroup cols={2}>
+  <Card title="Offline-First" icon="cloud-slash">
+    No cloud, no account, no internet required. Your notes stay on your computer as plain markdown files you own.
+  </Card>
+  <Card title="WYSIWYG Editing" icon="pen-to-square">
+    Rich text editing that saves as markdown. Toggle to source mode (`Cmd+Shift+M`) to view and edit raw markdown.
+  </Card>
+  <Card title="Wikilinks" icon="link">
+    Type `[[` to link between notes with autocomplete. Navigate your knowledge base effortlessly.
+  </Card>
+  <Card title="Slash Commands" icon="terminal">
+    Type `/` to quickly insert headings, lists, code blocks, tables, and more without leaving your keyboard.
+  </Card>
+  <Card title="Focus Mode" icon="eye">
+    Distraction-free writing with animated sidebar and toolbar fade (`Cmd+Shift+Enter`).
+  </Card>
+  <Card title="AI Integration" icon="robot">
+    Edit notes with Claude Code CLI or OpenAI Codex. Detects external file changes from other AI agents.
+  </Card>
+</CardGroup>
+
+## Key Features
+
+<AccordionGroup>
+  <Accordion title="Markdown-Based Storage">
+    Notes are stored as plain `.md` files in a folder you choose. Filenames are derived from note titles, and the first `# Heading` becomes the note title displayed in the sidebar. Works seamlessly with other markdown editors and version control.
+  </Accordion>
+
+  <Accordion title="Preview Mode">
+    Open any `.md` file via drag-and-drop or "Open With" without selecting a notes folder. Perfect for quick viewing and editing of standalone markdown files.
+  </Accordion>
+
+  <Accordion title="Keyboard Optimized">
+    Navigate your notes entirely with keyboard shortcuts. Command palette (`Cmd+P`) provides quick access to all features. Full shortcuts reference available in Settings.
+  </Accordion>
+
+  <Accordion title="Git Integration">
+    Optional version control with push/pull for multi-device sync. Floating git status shows uncommitted changes with inline commit UI.
+  </Accordion>
+
+  <Accordion title="Customizable Appearance">
+    Choose between light, dark, or system theme. Customize typography (font family, size, line height, bold weight), page width (narrow/normal/wide/full), and RTL text direction.
+  </Accordion>
+
+  <Accordion title="Powerful Search">
+    Full-text search powered by Tantivy (Rust search engine). Search debouncing (150ms) and top 20 results with scoring. Find in note (`Cmd+F`) with match highlighting.
+  </Accordion>
+
+  <Accordion title="Lightweight">
+    Built with Tauri v2 (Rust backend) + React. 5-10x smaller than Obsidian or Notion with native performance.
+  </Accordion>
+</AccordionGroup>
+
+## Editor Features
+
+The TipTap-powered editor includes:
+
+- **Auto-save** with 300ms debounce
+- **Copy & Export** menu (`Cmd+Shift+C`) for Markdown, Plain Text, HTML, and PDF
+- **Format bar** with 13 formatting tools (bold, italic, headings, lists, code, etc.)
+- **Inline link editor** (`Cmd+K`) for add/edit/remove
+- **Table editing** with right-click context menu (insert/delete rows/columns, merge/split cells)
+- **Image insertion** from disk with automatic asset management
+- **Markdown paste detection** and parsing
+- **External file change detection** with auto-reload
+- **Unsaved changes indicator** and "last saved" status
+
+<Note>
+  On Windows and Linux, use `Ctrl` instead of `Cmd` for all keyboard shortcuts.
+</Note>
+
+## Built With
+
+Scratch leverages modern, performant technologies:
+
+- **[Tauri v2](https://tauri.app/)** - Rust-powered desktop framework
+- **[React 19](https://react.dev/)** - UI library with TypeScript
+- **[TipTap](https://tiptap.dev/)** - Extensible WYSIWYG editor
+- **[Tailwind CSS v4](https://tailwindcss.com/)** - Utility-first styling
+- **[Tantivy](https://github.com/quickwit-oss/tantivy)** - Full-text search engine
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Get Scratch installed on macOS, Windows, or Linux
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Create your first note in under 2 minutes
+  </Card>
+</CardGroup>
